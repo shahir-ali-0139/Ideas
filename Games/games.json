@@ -1,0 +1,67 @@
+[
+  {
+    "id": "chess",
+    "folder": "Chess",
+    "title": "ChessMaster AI",
+    "description": "Human vs Stockfish Grandmaster",
+    "genre": "STRATEGY AI",
+    "accentColor": "#f59e0b",
+    "tag": "Turn-Based • Stockfish AI",
+    "playUrl": "Chess/index.html",
+    "logoUrl": "Chess/logo.svg",
+    "faviconUrl": "Chess/favicon.svg",
+    "lastModified": "2026-11-05T17:40:35.469Z"
+  },
+  {
+    "id": "flappybird",
+    "folder": "FlappyBird",
+    "title": "Flappy Bird Arcade",
+    "description": "A polished, fully playable Flappy Bird arcade game built with vanilla HTML5 Canvas, CSS3, and JavaScript. Responsive on mobile and desktop.",
+    "genre": "RETRO ARCADE",
+    "accentColor": "#38bdf8",
+    "tag": "Physics • High Score",
+    "playUrl": "FlappyBird/index.html",
+    "logoUrl": "FlappyBird/logo.svg",
+    "faviconUrl": "FlappyBird/favicon.svg",
+    "lastModified": "2026-11-05T17:43:12.556Z"
+  },
+  {
+    "id": "ludo",
+    "folder": "Ludo",
+    "title": "Ludo Royal",
+    "description": "Classic 4-player Ludo board game featuring interactive 3D physics dice, AI opponents, and royal tournament rules.",
+    "genre": "BOARD GAME",
+    "accentColor": "#ef4444",
+    "tag": "Multiplayer • 3D Dice",
+    "playUrl": "Ludo/index.html",
+    "logoUrl": "Ludo/logo.svg",
+    "faviconUrl": "Ludo/favicon.svg",
+    "lastModified": "2026-11-05T17:50:50.244Z"
+  },
+  {
+    "id": "pacman",
+    "folder": "PacMan",
+    "title": "PAC-MAN Classic",
+    "description": "Classic Retro Arcade PAC-MAN game built with HTML5 Canvas, CSS3, and Vanilla JavaScript. Features original chiptune Web Audio synthesis, responsive controls, ghost AI, and cookie score persistence.",
+    "genre": "ARCADE CLASSIC",
+    "accentColor": "#ffe600",
+    "tag": "Retro 1980 • Chiptune",
+    "playUrl": "PacMan/index.html",
+    "logoUrl": "PacMan/logo.svg",
+    "faviconUrl": "PacMan/favicon.svg",
+    "lastModified": "2026-11-05T17:45:39.692Z"
+  },
+  {
+    "id": "dinorun",
+    "folder": "DinoRun",
+    "title": "Ultimate Dino Run",
+    "description": "Ultimate Dino Run - Modern, responsive, multi-level endless runner arcade browser game.",
+    "genre": "ENDLESS RUNNER",
+    "accentColor": "#22c55e",
+    "tag": "High Speed • 60 FPS",
+    "playUrl": "DinoRun/index.html",
+    "logoUrl": "DinoRun/logo.svg",
+    "faviconUrl": "DinoRun/favicon.svg",
+    "lastModified": "2026-11-05T17:42:02.816Z"
+  }
+]

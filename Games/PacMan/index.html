@@ -6,6 +6,11 @@
   <meta name="description" content="Classic Retro Arcade PAC-MAN game built with HTML5 Canvas, CSS3, and Vanilla JavaScript. Features original chiptune Web Audio synthesis, responsive controls, ghost AI, and cookie score persistence.">
   <meta name="theme-color" content="#000000">
   <title>PAC-MAN Arcade Classic</title>
+  
+  <!-- Favicon / Meta -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -23,7 +28,10 @@
         </div>
       </div>
       <div class="header-center">
-        <h1 class="game-logo">PAC<span class="logo-dash">-</span>MAN</h1>
+        <div class="header-logo-wrap">
+          <img src="favicon.svg" alt="Pac-Man Logo" class="arcade-logo-icon" width="30" height="30">
+          <h1 class="game-logo">PAC<span class="logo-dash">-</span>MAN</h1>
+        </div>
       </div>
       <div class="header-right">
         <div class="score-block">

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Games Studio - All Projects & Brand Logos</title>
+  <meta name="description" content="Official Games Portal showcasing all 5 games with dedicated website logos, favicons, and play launchers.">
+  <!-- Favicon / Meta -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Press+Start+2P&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(18, 24, 38, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover: rgba(28, 38, 60, 0.9);
+      --accent-cyan: #06b6d4;
+      --accent-purple: #8b5cf6;
+      --accent-gold: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.15), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.1), transparent 45%);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation / Brand */
+    .portal-header {
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      background: rgba(11, 15, 25, 0.8);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.45);
+      object-fit: contain;
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+
+    .brand-emblem-img:hover {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    .brand-title h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-title p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .portal-stats {
+      display: flex;
+      gap: 20px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+      flex: 1;
+    }
+
+    .hero-banner {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .studio-logo-spotlight {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-studio-logo {
+      max-width: 440px;
+      width: 90%;
+      height: auto;
+      filter: drop-shadow(0 10px 25px rgba(139, 92, 246, 0.45));
+      transition: transform 0.3s ease;
+    }
+
+    .hero-studio-logo:hover {
+      transform: scale(1.03);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: var(--accent-cyan);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .hero-banner h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-banner p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Grid of Game Project Cards */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 28px;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Header Logo Preview Banner */
+    .card-logo-preview {
+      padding: 24px 20px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--card-border);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-logo-img {
+      max-width: 90%;
+      max-height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+      transition: transform 0.3s ease;
+    }
+
+    .game-card:hover .card-logo-img {
+      transform: scale(1.04);
+    }
+
+    /* Specific project banner backdrops */
+    .preview-chess {
+      background: radial-gradient(circle at center, #1e2638, #0f131c);
+    }
+    .preview-dino {
+      background: radial-gradient(circle at center, #0f231f, #070d10);
+    }
+    .preview-flappy {
+      background: radial-gradient(circle at center, #1b636e, #0c2b30);
+    }
+    .preview-ludo {
+      background: radial-gradient(circle at center, #1e293b, #090e18);
+    }
+    .preview-pacman {
+      background: radial-gradient(circle at center, #141c38, #060810);
+    }
+
+    /* Favicon Pill on Card Top */
+    .card-favicon-badge {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #000;
+    }
+
+    .genre-badge {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+
+    /* Card Details */
+    .card-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .card-title-row h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    /* Asset Badges & Info */
+    .asset-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+
+    /* Action Buttons */
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-play {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-play:hover {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-size: 1.1rem;
+    }
+
+    .btn-icon-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Footer */
+    .portal-footer {
+      border-top: 1px solid var(--card-border);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(11, 15, 25, 0.9);
+    }
+
+    @media (max-width: 768px) {
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+      .portal-header {
+        padding: 16px 20px;
+      }
+      .container {
+        padding: 24px 16px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="portal-header">
+    <div class="brand-group">
+      <img src="favicon.svg" alt="Games Studio Emblem" class="brand-emblem-img" width="46" height="46">
+      <div class="brand-title">
+        <h1>GAMES STUDIO</h1>
+        <p>Independent Game Lab & Interactive Entertainment</p>
+      </div>
+    </div>
+    <div class="portal-stats">
+      <a href="logo.svg" target="_blank" class="stat-pill" title="View Full Games Studio Vector Logo" style="text-decoration:none;">🎨 Studio Logo</a>
+      <div class="stat-pill">5 Games Active</div>
+    </div>
+  </header>
+
+  <!-- Main Body -->
+  <main class="container">
+    <section class="hero-banner">
+      <div class="studio-logo-spotlight">
+        <img src="logo.svg" alt="Games Studio Official Logo" class="hero-studio-logo">
+      </div>
+      <div class="hero-badge">Studio Ecosystem & Brand Identity</div>
+      <h2>Parent Studio & <span class="gradient-text">Game Portfolio</span></h2>
+      <p>Custom-crafted SVG website logos and responsive browser favicons designed specifically for each game's visual identity, unified under the unique Games Studio brand.</p>
+    </section>
+
+    <!-- Games Showcase Grid -->
+    <div class="games-grid">
+
+      <!-- 1. Chess -->
+      <article class="game-card">
+        <div class="card-logo-preview preview-chess">
+          <img src="Chess/favicon.svg" alt="Chess Favicon" class="card-favicon-badge">
+          <span class="genre-badge">STRATEGY AI</span>
+          <img src="Chess/logo.svg" alt="ChessMaster AI Logo" class="card-logo-img">
+        </div>
+        <div class="card-content">
+          <div class="card-title-row">
+            <h3>ChessMaster AI</h3>
+          </div>
+          <p class="card-desc">Professional chess engine powered by Stockfish Grandmaster AI with tournament themes, move analysis, and real-time evaluation.</p>
+          <div class="asset-badges">
+            <span class="badge-chip">🎨 Royal Gold & Midnight</span>
+            <span class="badge-chip">📐 logo.svg (520×120)</span>
+            <span class="badge-chip">🔖 favicon.svg (128×128)</span>
+          </div>
+          <div class="card-actions">
+            <a href="Chess/index.html" class="btn-play">▶ Play Chess</a>
+            <a href="Chess/logo.svg" target="_blank" class="btn-icon-link" title="Open Vector Logo">🎨</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Dino Run -->
+      <article class="game-card">
+        <div class="card-logo-preview preview-dino">
+          <img src="DinoRun/favicon.svg" alt="DinoRun Favicon" class="card-favicon-badge">
+          <span class="genre-badge">ENDLESS RUNNER</span>
+          <img src="DinoRun/assets/logo.svg" alt="Ultimate Dino Run Logo" class="card-logo-img">
+        </div>
+        <div class="card-content">
+          <div class="card-title-row">
+            <h3>Ultimate Dino Run</h3>
+          </div>
+          <p class="card-desc">Modernized Chrome Dino arcade runner featuring multiple biome levels, speed multipliers, particle effects, and touch controls.</p>
+          <div class="asset-badges">
+            <span class="badge-chip">⚡ Neon Green & Cyber Cyan</span>
+            <span class="badge-chip">📐 logo.svg (560×130)</span>
+            <span class="badge-chip">🔖 favicon.svg (128×128)</span>
+          </div>
+          <div class="card-actions">
+            <a href="DinoRun/index.html" class="btn-play">▶ Play Dino Run</a>
+            <a href="DinoRun/assets/logo.svg" target="_blank" class="btn-icon-link" title="Open Vector Logo">🎨</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Flappy Bird -->
+      <article class="game-card">
+        <div class="card-logo-preview preview-flappy">
+          <img src="FlappyBird/favicon.svg" alt="Flappy Bird Favicon" class="card-favicon-badge">
+          <span class="genre-badge">RETRO ARCADE</span>
+          <img src="FlappyBird/logo.svg" alt="Flappy Bird Logo" class="card-logo-img">
+        </div>
+        <div class="card-content">
+          <div class="card-title-row">
+            <h3>Flappy Bird</h3>
+          </div>
+          <p class="card-desc">Faithful 60FPS arcade edition with adaptive DPR canvas rendering, procedural pipes, synthesized Web Audio sound FX, and high scores.</p>
+          <div class="asset-badges">
+            <span class="badge-chip">🐤 Golden Yellow & Sky Blue</span>
+            <span class="badge-chip">📐 logo.svg (560×130)</span>
+            <span class="badge-chip">🔖 favicon.svg (128×128)</span>
+          </div>
+          <div class="card-actions">
+            <a href="FlappyBird/index.html" class="btn-play">▶ Play Flappy Bird</a>
+            <a href="FlappyBird/logo.svg" target="_blank" class="btn-icon-link" title="Open Vector Logo">🎨</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Ludo -->
+      <article class="game-card">
+        <div class="card-logo-preview preview-ludo">
+          <img src="Ludo/favicon.svg" alt="Ludo Favicon" class="card-favicon-badge">
+          <span class="genre-badge">BOARD GAME</span>
+          <img src="Ludo/logo.svg" alt="Ludo Logo" class="card-logo-img">
+        </div>
+        <div class="card-content">
+          <div class="card-title-row">
+            <h3>Ludo Royal</h3>
+          </div>
+          <p class="card-desc">Royal 4-player board game with interactive 3D physics dice, safe quadrant stars, AI opponent bots, and celebratory sound effects.</p>
+          <div class="asset-badges">
+            <span class="badge-chip">🎲 4-Color Royal Quadrants</span>
+            <span class="badge-chip">📐 logo.svg (520×120)</span>
+            <span class="badge-chip">🔖 favicon.svg (128×128)</span>
+          </div>
+          <div class="card-actions">
+            <a href="Ludo/index.html" class="btn-play">▶ Play Ludo</a>
+            <a href="Ludo/logo.svg" target="_blank" class="btn-icon-link" title="Open Vector Logo">🎨</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Pac-Man -->
+      <article class="game-card">
+        <div class="card-logo-preview preview-pacman">
+          <img src="PacMan/favicon.svg" alt="Pac-Man Favicon" class="card-favicon-badge">
+          <span class="genre-badge">ARCADE CLASSIC</span>
+          <img src="PacMan/logo.svg" alt="Pac-Man Logo" class="card-logo-img">
+        </div>
+        <div class="card-content">
+          <div class="card-title-row">
+            <h3>PAC-MAN Classic</h3>
+          </div>
+          <p class="card-desc">Authentic 1980 arcade recreation featuring the full ghost roster (Blinky, Pinky, Inky, Clyde), CRT scanlines, and energizer power pellets.</p>
+          <div class="asset-badges">
+            <span class="badge-chip">👻 Pac-Yellow & Neon Blue</span>
+            <span class="badge-chip">📐 logo.svg (560×120)</span>
+            <span class="badge-chip">🔖 favicon.svg (128×128)</span>
+          </div>
+          <div class="card-actions">
+            <a href="PacMan/index.html" class="btn-play">▶ Play PAC-MAN</a>
+            <a href="PacMan/logo.svg" target="_blank" class="btn-icon-link" title="Open Vector Logo">🎨</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="portal-footer">
+    <p>Games Studio • Vector Branding & Favicon System • All 5 Games Updated</p>
+  </footer>
+</body>
+</html>
+

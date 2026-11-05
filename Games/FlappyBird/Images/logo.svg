@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 130" width="100%" height="100%">
+  <defs>
+    <!-- Sky & Pipe Gradients -->
+    <radialGradient id="fbSky" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#87e4ea"/>
+      <stop offset="70%" stop-color="#4ec0ca"/>
+      <stop offset="100%" stop-color="#248796"/>
+    </radialGradient>
+
+    <linearGradient id="pipeGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2ed573"/>
+      <stop offset="30%" stop-color="#7bed9f"/>
+      <stop offset="60%" stop-color="#2ed573"/>
+      <stop offset="100%" stop-color="#1e824c"/>
+    </linearGradient>
+
+    <!-- Bird Golden Yellow Body -->
+    <linearGradient id="fbBirdBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff066"/>
+      <stop offset="50%" stop-color="#fed330"/>
+      <stop offset="100%" stop-color="#f39c12"/>
+    </linearGradient>
+
+    <!-- Beak Coral Gradient -->
+    <linearGradient id="fbBeak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7675"/>
+      <stop offset="100%" stop-color="#c23616"/>
+    </linearGradient>
+
+    <!-- Text 3D Yellow Gradient -->
+    <linearGradient id="textYellow3D" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="20%" stop-color="#fffa65"/>
+      <stop offset="65%" stop-color="#ffaf40"/>
+      <stop offset="100%" stop-color="#ff793f"/>
+    </linearGradient>
+
+    <!-- Ribbon Gradient -->
+    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2ed573"/>
+      <stop offset="50%" stop-color="#20bf6b"/>
+      <stop offset="100%" stop-color="#0eb55a"/>
+    </linearGradient>
+
+    <filter id="fbShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Left Icon Emblem (Squircle Badge with Bird & Pipe) -->
+  <g transform="translate(10, 10)">
+    <rect x="0" y="0" width="110" height="110" rx="26" fill="url(#fbSky)" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2.5"/>
+
+    <!-- Cloud in Badge -->
+    <g fill="#ffffff" opacity="0.75" transform="translate(8, 12) scale(0.8)">
+      <circle cx="20" cy="18" r="10"/>
+      <circle cx="34" cy="12" r="14"/>
+      <circle cx="50" cy="14" r="12"/>
+      <circle cx="62" cy="18" r="8"/>
+      <rect x="18" y="16" width="46" height="12" rx="6"/>
+    </g>
+
+    <!-- Green Warp Pipe Lip at Bottom -->
+    <rect x="15" y="86" width="45" height="18" rx="2" fill="url(#pipeGreen)" stroke="#1e272e" stroke-width="2.5"/>
+    <rect x="12" y="80" width="51" height="8" rx="2" fill="url(#pipeGreen)" stroke="#1e272e" stroke-width="2.5"/>
+
+    <!-- Flappy Bird Soaring Upward -->
+    <g filter="url(#fbShadow)" transform="translate(24, 20) rotate(-10)">
+      <!-- Main Chubby Body -->
+      <ellipse cx="40" cy="38" rx="23" ry="19" fill="url(#fbBirdBody)" stroke="#1e272e" stroke-width="2.8"/>
+      <!-- Cheek -->
+      <circle cx="45" cy="42" r="5" fill="#ff7675" opacity="0.8"/>
+      <!-- Eye -->
+      <ellipse cx="51" cy="30" rx="8" ry="10" fill="#ffffff" stroke="#1e272e" stroke-width="2.8"/>
+      <ellipse cx="53" cy="31" rx="3.5" ry="5.5" fill="#1e272e"/>
+      <circle cx="54" cy="28.5" r="1.8" fill="#ffffff"/>
+      <!-- Beak -->
+      <path d="M 58 31 Q 71 33 74 38 L 56 39 Z" fill="url(#fbBeak)" stroke="#1e272e" stroke-width="2.5"/>
+      <path d="M 54 38 Q 69 40 68 45 L 53 44 Z" fill="url(#fbBeak)" stroke="#1e272e" stroke-width="2.5"/>
+      <!-- Wing -->
+      <path d="M 22 36 C 30 30, 42 34, 44 42 C 42 50, 30 52, 20 46 Z" fill="#ffffff" stroke="#1e272e" stroke-width="2.8"/>
+    </g>
+  </g>
+
+  <!-- Typography & Wordmark -->
+  <g transform="translate(136, 12)">
+    <!-- 3D Shadow Layers for Arcade Text -->
+    <g transform="translate(4, 5)">
+      <text x="0" y="54" 
+            font-family="'Impact', 'Arial Black', sans-serif" 
+            font-size="52" 
+            letter-spacing="2" 
+            fill="#1e272e">
+        FLAPPY BIRD
+      </text>
+    </g>
+    <g transform="translate(2, 2.5)">
+      <text x="0" y="54" 
+            font-family="'Impact', 'Arial Black', sans-serif" 
+            font-size="52" 
+            letter-spacing="2" 
+            fill="#cd6133">
+        FLAPPY BIRD
+      </text>
+    </g>
+    <!-- Foreground Text with Vibrant Gradient & Stroke -->
+    <text x="0" y="54" 
+          font-family="'Impact', 'Arial Black', sans-serif" 
+          font-size="52" 
+          letter-spacing="2" 
+          fill="url(#textYellow3D)" 
+          stroke="#1e272e" 
+          stroke-width="3.5" 
+          stroke-linejoin="round"
+          paint-order="stroke fill">
+      FLAPPY BIRD
+    </text>
+
+    <!-- Arcade Edition Ribbon Tag -->
+    <g transform="translate(2, 70)">
+      <!-- Ribbon Backing -->
+      <rect x="0" y="0" width="220" height="28" rx="6" fill="url(#ribbonGrad)" stroke="#1e272e" stroke-width="2.5"/>
+      <!-- White shine on ribbon -->
+      <path d="M 2 2 L 218 2 L 210 12 L 2 12 Z" fill="#ffffff" opacity="0.3"/>
+      <!-- Stars & Tag -->
+      <text x="12" y="19" font-family="'Impact', sans-serif" font-size="14" fill="#ffd32a">★</text>
+      <text x="110" y="19" 
+            font-family="'Impact', 'Arial Black', sans-serif" 
+            font-size="15" 
+            letter-spacing="2" 
+            fill="#ffffff" 
+            text-anchor="middle"
+            stroke="#1e272e" 
+            stroke-width="1.5" 
+            paint-order="stroke fill">
+        ARCADE EDITION
+      </text>
+      <text x="200" y="19" font-family="'Impact', sans-serif" font-size="14" fill="#ffd32a">★</text>
+    </g>
+
+    <!-- Retro Pixel Feature Note -->
+    <text x="238" y="88" 
+          font-family="system-ui, -apple-system, sans-serif" 
+          font-weight="700" 
+          font-size="12" 
+          letter-spacing="1" 
+          fill="#57606f">
+      ORIGINAL PHYSICS • HIGH SCORE CHALLENGE
+    </text>
+  </g>
+</svg>
+

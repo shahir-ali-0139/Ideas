@@ -130,6 +130,26 @@ body::before {
   text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
 }
 
+.header-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.arcade-logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+  vertical-align: middle;
+  transition: transform 0.25s ease;
+}
+
+.arcade-logo-icon:hover {
+  transform: scale(1.15) rotate(-5deg);
+}
+
 .game-logo {
   font-size: clamp(1rem, 3.2vw, 1.8rem);
   color: var(--color-pacman);

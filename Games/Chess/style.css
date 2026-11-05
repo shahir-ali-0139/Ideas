@@ -131,6 +131,19 @@ html, body {
   box-shadow: 0 4px 12px var(--accent-gold-glow);
 }
 
+.brand-logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px var(--accent-gold-glow);
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.brand-logo-img:hover {
+  transform: scale(1.06);
+}
+
 .brand-icon .icon-crown {
   font-size: 24px;
   color: #fff;

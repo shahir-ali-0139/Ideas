@@ -60,6 +60,25 @@ body {
   box-sizing: border-box;
 }
 
+.header-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.header-logo-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.header-logo-img:hover {
+  transform: rotate(12deg) scale(1.1);
+}
+
 .header-title-wrap h1 {
   margin: 0;
   font-size: clamp(1.2rem, 3.2vw, 1.85rem);
