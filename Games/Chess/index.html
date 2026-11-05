@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#121417">
+  <title>Professional Chess Human vs Advanced AI</title>
+  <!-- Favicon / Meta -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♞</text></svg>">
+  <link rel="stylesheet" href="lib/pieces.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-tournament">
+  <div class="app-layout">
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <span class="icon-crown">♚</span>
+        </div>
+        <div class="brand-text">
+          <h1>CHESSMASTER <span class="badge-ai">AI</span></h1>
+          <p class="subtitle">Human vs Stockfish Grandmaster</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Fullscreen Toggle -->
+        <button id="btn-fullscreen" class="btn-icon" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+          <span class="icon-fullscreen">⛶</span>
+        </button>
+
+        <!-- Background Music Toggle -->
+        <button id="btn-music-toggle" class="btn-icon music-btn" title="Toggle Background Music (Mute/Play)" aria-label="Toggle Background Music">
+          <span class="icon-music">🎵</span>
+          <span class="music-wave" id="music-wave-anim" style="display: none;">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="btn-sound-toggle" class="btn-icon" title="Toggle Sound Effects (Mute/Unmute)" aria-label="Toggle Sound Effects">
+          <span class="icon-sound">🔊</span>
+        </button>
+
+        <!-- Theme Selector -->
+        <div class="theme-picker" title="Board Theme">
+          <select id="select-theme" aria-label="Board Theme">
+            <option value="theme-tournament">Emerald</option>
+            <option value="theme-wood">Classic Wood</option>
+            <option value="theme-midnight">Midnight Slate</option>
+            <option value="theme-classic">Black & White</option>
+          </select>
+        </div>
+
+        <!-- Engine Status Badge -->
+        <div id="engine-status-pill" class="status-pill status-ready">
+          <span class="status-dot"></span>
+          <span id="engine-status-text">Stockfish Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="game-container">
+      <!-- Left: Chessboard Stage -->
+      <section class="board-stage">
+        <!-- Opponent (Computer) Player Card -->
+        <div class="player-card player-top" id="top-player-card">
+          <div class="player-meta">
+            <div class="player-avatar ai-avatar">
+              <span class="avatar-icon">🤖</span>
+            </div>
+            <div class="player-details">
+              <div class="player-name-row">
+                <span class="player-name" id="top-player-name">Stockfish Engine</span>
+                <span class="color-badge" id="top-player-color-badge">Black</span>
+                <span class="difficulty-tag" id="top-player-diff-tag">Grandmaster</span>
+              </div>
+              <!-- Captured Pieces by Top Player -->
+              <div class="captured-row" id="top-captured-row">
+                <div class="captured-list" id="top-captured-list"></div>
+                <span class="material-lead" id="top-material-lead"></span>
+              </div>
+            </div>
+          </div>
+          <!-- Thinking Indicator -->
+          <div class="thinking-badge" id="ai-thinking-indicator" style="display: none;">
+            <div class="thinking-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="thinking-label" id="ai-thinking-label">Thinking...</span>
+          </div>
+        </div>
+
+        <!-- Chessboard Wrapper with Evaluation Bar -->
+        <div class="board-eval-wrapper">
+          <!-- Evaluation Bar -->
+          <div class="eval-bar-container" title="Position Evaluation">
+            <div class="eval-bar-track">
+              <div class="eval-bar-fill" id="eval-bar-fill"></div>
+            </div>
+            <span class="eval-score-text" id="eval-score-text">0.0</span>
+          </div>
+
+          <!-- The 8x8 Chessboard -->
+          <div class="board-frame" id="board-frame">
+            <div class="chessboard" id="chessboard">
+              <!-- 64 Squares injected by JavaScript -->
+            </div>
+
+            <!-- Hint Arrow SVG Overlay -->
+            <svg class="board-overlay-svg" id="board-svg" viewBox="0 0 800 800">
+              <defs>
+                <marker id="arrowhead-hint" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                  <polygon points="0 0, 6 3, 0 6" fill="#f59e0b" />
+                </marker>
+              </defs>
+              <g id="svg-arrows"></g>
+            </svg>
+
+            <!-- Promotion Modal Overlay (Directly over the board) -->
+            <div class="promotion-overlay" id="promotion-overlay" style="display: none;">
+              <div class="promotion-dialog">
+                <h3>Choose Promotion Piece</h3>
+                <div class="promotion-choices" id="promotion-choices">
+                  <button class="promo-choice-btn" data-promo="q" title="Queen">
+                    <div class="promo-piece" id="promo-q"></div>
+                    <span>Queen</span>
+                  </button>
+                  <button class="promo-choice-btn" data-promo="r" title="Rook">
+                    <div class="promo-piece" id="promo-r"></div>
+                    <span>Rook</span>
+                  </button>
+                  <button class="promo-choice-btn" data-promo="b" title="Bishop">
+                    <div class="promo-piece" id="promo-b"></div>
+                    <span>Bishop</span>
+                  </button>
+                  <button class="promo-choice-btn" data-promo="n" title="Knight">
+                    <div class="promo-piece" id="promo-n"></div>
+                    <span>Knight</span>
+                  </button>
+                </div>
+                <button class="btn-cancel-promo" id="btn-cancel-promo">Cancel Move</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Human Player Card -->
+        <div class="player-card player-bottom" id="bottom-player-card">
+          <div class="player-meta">
+            <div class="player-avatar human-avatar">
+              <span class="avatar-icon">👤</span>
+            </div>
+            <div class="player-details">
+              <div class="player-name-row">
+                <span class="player-name" id="bottom-player-name">You (Human)</span>
+                <span class="color-badge" id="bottom-player-color-badge">White</span>
+                <span class="turn-pill" id="human-turn-pill">Your Turn</span>
+              </div>
+              <!-- Captured Pieces by Bottom Player -->
+              <div class="captured-row" id="bottom-captured-row">
+                <div class="captured-list" id="bottom-captured-list"></div>
+                <span class="material-lead" id="bottom-material-lead"></span>
+              </div>
+            </div>
+          </div>
+          <!-- Game Status Pill -->
+          <div class="game-turn-banner" id="game-turn-banner">
+            <span class="turn-indicator-dot"></span>
+            <span id="turn-banner-text">White to move</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Game Controls & Info Panel -->
+      <aside class="game-sidebar">
+        <!-- Status & Notification Card -->
+        <div class="sidebar-card status-card">
+          <div class="status-card-header">
+            <span class="card-icon">⚡</span>
+            <h2>Match Status</h2>
+            <span class="color-alternation-notice" id="color-cycle-notice">Game 1 • Human White</span>
+          </div>
+          <div class="status-message-box" id="status-message-box">
+            <p class="status-primary-text" id="status-primary-text">Game in progress</p>
+            <p class="status-secondary-text" id="status-secondary-text">Make your move or request a hint.</p>
+          </div>
+          <!-- Hint display box -->
+          <div class="hint-box" id="hint-box" style="display: none;">
+            <div class="hint-header">
+              <span class="hint-icon">💡</span>
+              <strong>Stockfish Analysis:</strong>
+            </div>
+            <div class="hint-content" id="hint-content">
+              Evaluating best move...
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Difficulty Selector -->
+        <div class="sidebar-card difficulty-card">
+          <div class="card-title-row">
+            <label for="select-difficulty" class="card-label">Computer Strength</label>
+            <span class="diff-rating-badge" id="diff-rating-badge">ELO ~2850</span>
+          </div>
+          <select id="select-difficulty" class="styled-select">
+            <option value="easy">Easy (Skill 2 • Beginner)</option>
+            <option value="medium">Medium (Skill 7 • Intermediate)</option>
+            <option value="hard">Hard (Skill 13 • Advanced)</option>
+            <option value="expert">Expert (Skill 17 • Master)</option>
+            <option value="grandmaster" selected>Grandmaster (Max • World Class)</option>
+          </select>
+          <div class="diff-meter">
+            <div class="diff-meter-fill" id="diff-meter-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Action Control Buttons -->
+        <div class="sidebar-card actions-card">
+          <div class="actions-grid">
+            <button id="btn-new-game" class="btn btn-primary" title="Start fresh game and alternate color (N)">
+              <span class="btn-icon">✨</span>
+              <span class="btn-text">New Game</span>
+            </button>
+            <button id="btn-restart" class="btn btn-secondary" title="Reset and alternate color (R)">
+              <span class="btn-icon">🔄</span>
+              <span class="btn-text">Restart</span>
+            </button>
+            <button id="btn-undo" class="btn btn-secondary" title="Take back last move (Z)">
+              <span class="btn-icon">↩️</span>
+              <span class="btn-text">Undo</span>
+            </button>
+            <button id="btn-hint" class="btn btn-accent" title="Get Stockfish move recommendation (H)">
+              <span class="btn-icon">💡</span>
+              <span class="btn-text">Hint</span>
+            </button>
+            <button id="btn-flip" class="btn btn-ghost" title="Manually flip the board orientation (F)">
+              <span class="btn-icon">🔃</span>
+              <span class="btn-text">Flip Board</span>
+            </button>
+            <button id="btn-resign" class="btn btn-danger" title="Resign current game">
+              <span class="btn-icon">🏳️</span>
+              <span class="btn-text">Resign</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Move History Table -->
+        <div class="sidebar-card moves-card">
+          <div class="moves-header">
+            <h3>Move History</h3>
+            <span class="move-counter" id="move-counter">0 moves</span>
+          </div>
+          <div class="moves-table-container" id="moves-container">
+            <table class="moves-table" id="moves-table">
+              <thead>
+                <tr>
+                  <th class="th-num">#</th>
+                  <th class="th-white">White</th>
+                  <th class="th-black">Black</th>
+                </tr>
+              </thead>
+              <tbody id="moves-tbody">
+                <!-- Move rows added here dynamically -->
+              </tbody>
+            </table>
+            <div class="empty-moves-msg" id="empty-moves-msg">
+              Moves will appear here as the game progresses.
+            </div>
+          </div>
+          <!-- PGN / FEN Utility Buttons -->
+          <div class="pgn-tools">
+            <button id="btn-copy-fen" class="btn-tool" title="Copy FEN to clipboard">Copy FEN</button>
+            <button id="btn-copy-pgn" class="btn-tool" title="Copy PGN to clipboard">Copy PGN</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Game Over Modal -->
+    <div class="modal-backdrop" id="game-over-modal" style="display: none;">
+      <div class="modal-card modal-game-over">
+        <div class="modal-trophy-icon" id="modal-result-icon">🏆</div>
+        <h2 id="modal-result-title">Victory!</h2>
+        <p class="modal-result-subtitle" id="modal-result-subtitle">You defeated Stockfish AI by checkmate.</p>
+        
+        <div class="modal-stats-box">
+          <div class="modal-stat">
+            <span class="stat-label">Total Moves</span>
+            <span class="stat-value" id="modal-stat-moves">34</span>
+          </div>
+          <div class="modal-stat">
+            <span class="stat-label">Difficulty</span>
+            <span class="stat-value" id="modal-stat-diff">Grandmaster</span>
+          </div>
+          <div class="modal-stat">
+            <span class="stat-label">Next Color</span>
+            <span class="stat-value highlight" id="modal-stat-next-color">Black</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="modal-btn-play-next" class="btn btn-primary btn-large">
+            <span>Play Next Game (Switch Colors)</span>
+          </button>
+          <button id="modal-btn-close" class="btn btn-ghost">
+            <span>Review Board</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Modal (Resign or New Game) -->
+    <div class="modal-backdrop" id="confirm-modal" style="display: none;">
+      <div class="modal-card modal-confirm">
+        <h3 id="confirm-modal-title">Confirm Action</h3>
+        <p id="confirm-modal-message">A game is currently in progress. Are you sure you want to proceed?</p>
+        <div class="modal-actions">
+          <button id="confirm-btn-yes" class="btn btn-danger">Confirm</button>
+          <button id="confirm-btn-no" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div class="toast-container" id="toast-container"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="lib/chess.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
