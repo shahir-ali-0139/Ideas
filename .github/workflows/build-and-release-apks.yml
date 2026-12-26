@@ -110,7 +110,12 @@ jobs:
           set -euo pipefail
 
           BASE_URL="https://github.com/${REPO}/releases/latest/download"
-          GAMES_LIST="$(python3 -c 'import json, glob; paths = glob.glob("Apps/Games/android/app/build/**/games/games.json", recursive=True); print("\n".join(f"- **{g.get(\"title\", g.get(\"folder\", \"Game\"))}** (`{g.get(\"genre\", \"GAME\")}`)" for g in json.load(open(paths[0], encoding="utf-8"))) if paths else "- Auto-discovered games from Apps/Games/")')"
+          GAMES_JSON_PATH="$(find Apps/Games/android/app/build -path '*/games/games.json' | head -n 1 || true)"
+          if [ -n "$GAMES_JSON_PATH" ] && [ -f "$GAMES_JSON_PATH" ]; then
+            GAMES_LIST="$(jq -r '.[] | "- **\(.title // .folder)** (`\(.genre // "GAME")`)"' "$GAMES_JSON_PATH")"
+          else
+            GAMES_LIST="- Auto-discovered games from \`Apps/Games/android/games/\`"
+          fi
 
           NOTES_FILE="$RUNNER_TEMP/release-notes.md"
           cat > "$NOTES_FILE" <<EOF
@@ -125,7 +130,7 @@ jobs:
 
           ${GAMES_LIST}
 
-          *Any new game folder with an \`index.html\` added under \`Apps/Games/\` is automatically included and listed on the next build.*
+          *Any new game folder with an \`index.html\` added under \`Apps/Games/android/games/\` is automatically included and listed on the next build.*
 
           - Package ID: \`com.gamesstudio.app\`
           - Signing mode: \`${SIGN_MODE}\`
