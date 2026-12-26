@@ -1,0 +1,150 @@
+name: Build and Release Games Studio APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Apps/Games/**"
+      - ".github/workflows/build-and-release-apks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: games-studio-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RELEASE_TAG: latest-apk
+  ANDROID_DIR: Apps/Games/android
+  APK_OUT_DIR: Apps/Games/android/app/build/outputs/release-apks
+
+jobs:
+  build-and-release:
+    name: Build GamesStudio.apk & Publish Direct Download
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android API 36 & Build Tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Configure optional release keystore
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            KEYSTORE_FILE="$RUNNER_TEMP/release.keystore"
+            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE_FILE"
+            {
+              echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_FILE"
+              echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASS"
+              echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
+              echo "ANDROID_KEY_PASSWORD=$KEY_PASS"
+            } >> "$GITHUB_ENV"
+            echo "mode=custom" >> "$GITHUB_OUTPUT"
+            echo "Using custom release keystore from repository secrets."
+          else
+            echo "mode=debug" >> "$GITHUB_OUTPUT"
+            echo "No custom keystore secrets set; falling back to debug signing so APK remains installable."
+          fi
+
+      - name: Ensure gradlew is executable
+        run: chmod +x "${{ env.ANDROID_DIR }}/gradlew"
+
+      - name: Build and export GamesStudio.apk (auto-discovers all games)
+        working-directory: ${{ env.ANDROID_DIR }}
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: 1.0.${{ github.run_number }}
+        run: ./gradlew exportReleaseApk --no-daemon --stacktrace
+
+      - name: Generate SHA-256 checksum
+        working-directory: ${{ env.APK_OUT_DIR }}
+        run: |
+          ls -lh GamesStudio.apk
+          sha256sum GamesStudio.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: games-studio-apk-build-${{ github.run_number }}
+          path: ${{ env.APK_OUT_DIR }}/*
+          retention-days: 30
+
+      - name: Publish rolling direct-download release (no manual git tag needed)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          RUN_NUM: ${{ github.run_number }}
+          RUN_ID: ${{ github.run_id }}
+          SIGN_MODE: ${{ steps.signing.outputs.mode }}
+          GAMES_JSON: Apps/Games/android/app/build/generated/source/syncGamesLibraryRelease/games/games.json
+        run: |
+          set -euo pipefail
+
+          BASE_URL="https://github.com/${REPO}/releases/latest/download"
+          GAMES_LIST="$(python3 -c 'import json, glob; paths = glob.glob("Apps/Games/android/app/build/**/games/games.json", recursive=True); print("\n".join(f"- **{g.get(\"title\", g.get(\"folder\", \"Game\"))}** (`{g.get(\"genre\", \"GAME\")}`)" for g in json.load(open(paths[0], encoding="utf-8"))) if paths else "- Auto-discovered games from Apps/Games/")')"
+
+          NOTES_FILE="$RUNNER_TEMP/release-notes.md"
+          cat > "$NOTES_FILE" <<EOF
+          Automatic **Games Studio** Android APK build **#1.0.${RUN_NUM}** from commit \`${SHA:0:7}\` on \`main\`.
+
+          ### Direct APK Download (Always Latest)
+
+          - **[Download GamesStudio.apk](${BASE_URL}/GamesStudio.apk)** (All games in one offline-ready app!)
+          - Checksum: [SHA256SUMS.txt](${BASE_URL}/SHA256SUMS.txt)
+
+          ### Included Games
+
+          ${GAMES_LIST}
+
+          *Any new game folder with an \`index.html\` added under \`Apps/Games/\` is automatically included and listed on the next build.*
+
+          - Package ID: \`com.gamesstudio.app\`
+          - Signing mode: \`${SIGN_MODE}\`
+          - Workflow run: https://github.com/${REPO}/actions/runs/${RUN_ID}
+
+          > **Install note:** On Android, tap the link above to download \`GamesStudio.apk\`, open it, and allow "Install unknown apps" for your browser if prompted.
+          EOF
+
+          # Keep the rolling release updated without requiring the user to create/push tags.
+          if gh release view "$RELEASE_TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "${APK_OUT_DIR}/GamesStudio.apk" "${APK_OUT_DIR}/SHA256SUMS.txt" \
+              --repo "$REPO" --clobber
+            gh release edit "$RELEASE_TAG" \
+              --repo "$REPO" \
+              --title "Games Studio Android APK (Build #${RUN_NUM})" \
+              --notes-file "$NOTES_FILE" \
+              --latest
+          else
+            gh release create "$RELEASE_TAG" "${APK_OUT_DIR}/GamesStudio.apk" "${APK_OUT_DIR}/SHA256SUMS.txt" \
+              --repo "$REPO" \
+              --target "$SHA" \
+              --title "Games Studio Android APK (Build #${RUN_NUM})" \
+              --notes-file "$NOTES_FILE" \
+              --latest
+          fi

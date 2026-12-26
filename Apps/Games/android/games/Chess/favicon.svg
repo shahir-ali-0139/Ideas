@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161b26"/>
+      <stop offset="50%" stop-color="#0f131a"/>
+      <stop offset="100%" stop-color="#080a0e"/>
+    </linearGradient>
+
+    <!-- Gold Foil Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff1b0"/>
+      <stop offset="30%" stop-color="#f59e0b"/>
+      <stop offset="70%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+
+    <!-- Inner Shadow & Glow -->
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#f59e0b" flood-opacity="0.45"/>
+    </filter>
+
+    <linearGradient id="shieldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#78350f" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Rounded Squircle -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bgGrad)" stroke="url(#shieldBorder)" stroke-width="3"/>
+
+  <!-- Subtle Chess Grid Accent on Background -->
+  <path d="M4 44 h120 M4 84 h120 M44 4 v120 M84 4 v120" stroke="#f59e0b" stroke-opacity="0.04" stroke-width="1.5"/>
+
+  <!-- AI Circuit Nodes (Subtle Tech Aesthetic) -->
+  <circle cx="28" cy="28" r="2.5" fill="#f59e0b" opacity="0.4"/>
+  <circle cx="100" cy="28" r="2.5" fill="#f59e0b" opacity="0.4"/>
+  <circle cx="28" cy="100" r="2.5" fill="#f59e0b" opacity="0.4"/>
+  <circle cx="100" cy="100" r="2.5" fill="#f59e0b" opacity="0.4"/>
+  <path d="M28 28 L40 40 M100 28 L88 40 M28 100 L40 88 M100 100 L88 88" stroke="#f59e0b" stroke-opacity="0.2" stroke-width="1.2"/>
+
+  <!-- Royal Knight & Crown Emblem -->
+  <g filter="url(#goldGlow)" transform="translate(0, 2)">
+    <!-- Crown at Top -->
+    <path d="M48 30 L54 38 L64 26 L74 38 L80 30 L78 44 L50 44 Z" fill="url(#goldGrad)"/>
+    <circle cx="48" cy="29" r="2.5" fill="#fff7cd"/>
+    <circle cx="64" cy="24" r="3" fill="#fff7cd"/>
+    <circle cx="80" cy="29" r="2.5" fill="#fff7cd"/>
+
+    <!-- Knight Head Sculpted Silhouette -->
+    <path d="M 44 94 
+             L 84 94 
+             C 84 94 82 85 78 82 
+             C 74 78 72 73 72 65 
+             C 72 61 74 58 77 55 
+             C 80 52 83 48 81 44 
+             C 79 40 73 42 68 44 
+             C 65 42 61 41 57 42 
+             C 53 43 50 46 47 50 
+             C 45 53 45 56 46 59 
+             L 42 61 
+             C 38 63 36 67 37 72 
+             C 38 77 42 79 47 78 
+             C 45 82 44 88 44 94 Z" 
+          fill="url(#goldGrad)"/>
+
+    <!-- Knight Eye -->
+    <circle cx="56" cy="52" r="3" fill="#121417"/>
+    <circle cx="57" cy="51.5" r="1" fill="#fff"/>
+
+    <!-- Mane Grooves -->
+    <path d="M68 49 C72 52 75 58 74 65 M73 66 C75 70 76 76 77 82" stroke="#8d4304" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Muzzle / Jaw Highlight -->
+    <path d="M42 66 Q47 70 52 68" stroke="#8d4304" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Pedestal Base Plate -->
+    <rect x="40" y="94" width="48" height="6" rx="3" fill="url(#goldGrad)"/>
+  </g>
+</svg>
+
