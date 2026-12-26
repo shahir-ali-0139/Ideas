@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Optional: lets games load Google Fonts when online; gameplay works 100% offline. -->
+    <!-- Used for optional Google Fonts and automatic in-app update checks/downloads. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Allows launching the native Android installer for downloaded app updates. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:allowBackup="true"
@@ -13,6 +15,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.GameFullscreen"
         android:usesCleartextTraffic="false">
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <activity
             android:name=".MainActivity"

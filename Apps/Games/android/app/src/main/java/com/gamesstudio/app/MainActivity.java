@@ -93,6 +93,7 @@ public class MainActivity extends Activity {
     private View customFullscreenView;
     private WebChromeClient.CustomViewCallback customViewCallback;
     private WebViewAssetLoader assetLoader;
+    private AppUpdater appUpdater;
     private long lastBackPressMs = 0L;
     private boolean shownBackHint = false;
     private int currentOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
@@ -167,6 +168,14 @@ public class MainActivity extends Activity {
         } else {
             webView.loadUrl(START_URL);
         }
+
+        appUpdater = new AppUpdater(this);
+        // Check silently for a newer GitHub Release build shortly after launch.
+        webView.postDelayed(() -> {
+            if (!isFinishing() && !isDestroyed() && appUpdater != null) {
+                appUpdater.checkForUpdates(false);
+            }
+        }, 1800L);
     }
 
     private void loadGameOrientations() {
@@ -417,10 +426,17 @@ public class MainActivity extends Activity {
             webView.onResume();
         }
         applyImmersiveMode();
+        if (appUpdater != null) {
+            appUpdater.onResume();
+        }
     }
 
     @Override
     protected void onDestroy() {
+        if (appUpdater != null) {
+            appUpdater.shutdown();
+            appUpdater = null;
+        }
         if (webView != null) {
             webView.stopLoading();
             rootContainer.removeView(webView);
@@ -445,6 +461,20 @@ public class MainActivity extends Activity {
                     webView.loadUrl(START_URL);
                 }
             });
+        }
+
+        @JavascriptInterface
+        public void checkForUpdates() {
+            runOnUiThread(() -> {
+                if (appUpdater != null) {
+                    appUpdater.checkForUpdates(true);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public String getAppVersion() {
+            return "v" + BuildConfig.VERSION_NAME + " (#" + BuildConfig.VERSION_CODE + ")";
         }
     }
 

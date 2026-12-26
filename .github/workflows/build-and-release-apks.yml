@@ -83,12 +83,33 @@ jobs:
           APP_VERSION_NAME: 1.0.${{ github.run_number }}
         run: ./gradlew exportReleaseApk --no-daemon --stacktrace
 
-      - name: Generate SHA-256 checksum
+      - name: Generate SHA-256 checksum & version.json for in-app updates
         working-directory: ${{ env.APK_OUT_DIR }}
+        env:
+          REPO: ${{ github.repository }}
+          RUN_NUM: ${{ github.run_number }}
+          SHA: ${{ github.sha }}
         run: |
           ls -lh GamesStudio.apk
           sha256sum GamesStudio.apk > SHA256SUMS.txt
           cat SHA256SUMS.txt
+          APK_SHA256="$(awk '{print $1}' SHA256SUMS.txt)"
+          APK_SIZE="$(wc -c < GamesStudio.apk | tr -d ' ')"
+          GAMES_JSON_PATH="$(find "${{ github.workspace }}/Apps/Games/android/app/build" -path '*/games/games.json' | head -n 1 || true)"
+          GAMES_COUNT="0"
+          if [ -n "$GAMES_JSON_PATH" ] && [ -f "$GAMES_JSON_PATH" ]; then
+            GAMES_COUNT="$(jq 'length' "$GAMES_JSON_PATH")"
+          fi
+          jq -n \
+            --argjson versionCode "$RUN_NUM" \
+            --arg versionName "1.0.${RUN_NUM}" \
+            --arg apkUrl "https://github.com/${REPO}/releases/latest/download/GamesStudio.apk" \
+            --argjson apkSize "$APK_SIZE" \
+            --arg sha256 "$APK_SHA256" \
+            --arg notes "Auto-built Games Studio release #${RUN_NUM} (${GAMES_COUNT} games, commit ${SHA:0:7})." \
+            '{versionCode: $versionCode, versionName: $versionName, apkUrl: $apkUrl, apkSize: $apkSize, sha256: $sha256, notes: $notes}' \
+            > version.json
+          cat version.json
 
       - name: Upload APK as workflow artifact
         uses: actions/upload-artifact@v4
@@ -141,7 +162,10 @@ jobs:
 
           # Keep the rolling release updated without requiring the user to create/push tags.
           if gh release view "$RELEASE_TAG" --repo "$REPO" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" "${APK_OUT_DIR}/GamesStudio.apk" "${APK_OUT_DIR}/SHA256SUMS.txt" \
+            gh release upload "$RELEASE_TAG" \
+              "${APK_OUT_DIR}/GamesStudio.apk" \
+              "${APK_OUT_DIR}/SHA256SUMS.txt" \
+              "${APK_OUT_DIR}/version.json" \
               --repo "$REPO" --clobber
             gh release edit "$RELEASE_TAG" \
               --repo "$REPO" \
@@ -149,7 +173,10 @@ jobs:
               --notes-file "$NOTES_FILE" \
               --latest
           else
-            gh release create "$RELEASE_TAG" "${APK_OUT_DIR}/GamesStudio.apk" "${APK_OUT_DIR}/SHA256SUMS.txt" \
+            gh release create "$RELEASE_TAG" \
+              "${APK_OUT_DIR}/GamesStudio.apk" \
+              "${APK_OUT_DIR}/SHA256SUMS.txt" \
+              "${APK_OUT_DIR}/version.json" \
               --repo "$REPO" \
               --target "$SHA" \
               --title "Games Studio Android APK (Build #${RUN_NUM})" \
